@@ -10,6 +10,7 @@ Skill do Rio (nhathm) viết, prefix `nhathm-`. Dùng chung cho mọi người; 
 | `nhathm-inspo-report` | Trang web (artifact claude.ai) xem toàn bộ ý tưởng, có lọc và nút chép lệnh |
 | `nhathm-inspo-batch` | Tuỳ chọn: batch đêm, hoàn tất note dở và ảnh trong `_inbox` |
 | `nhathm-inspo-digest` | Tuỳ chọn: digest tuần + dọn dẹp |
+| `nhathm-wrap` | `/wrap`: chốt phiên làm việc, ghi Where / Next / Blocked của project vào `hub/now.md` (Hub đọc ở trang Hôm nay) |
 
 ## Kiến trúc
 ```
@@ -30,4 +31,6 @@ _shells/<skill>/SKILL.md  (bản vỏ)     notes/  attachments/  _inbox/  _archi
 ## Phát triển
 - Skill mới: tạo `<skill>/` + `_shells/<skill>/`, thêm vào INSTALL.md nếu người dùng thường cần.
 - Script chạy với `python3 -I`, chỉ đọc frontmatter, không gọi mạng.
+- Test script: `python3 -I -m unittest discover -s <skill>/scripts -p 'test_*.py'`.
+- Claude Code trên Mac: `ln -s "$PWD/<skill>" ~/.claude/skills/<skill>` để dùng bản đang phát triển.
 - Nâng cấp vault cũ lên định dạng v2: `python3 -I nhathm-inspo/scripts/migrate_v2.py <vault>/Inspiration --owner <tên>`.
